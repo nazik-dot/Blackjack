@@ -309,7 +309,7 @@ void Game::Play() {
     m_Deck.AdditionalCards(m_House);
     if (m_House.IsBusted()) {
         // всі хто залишився в грі перемагають
-        for (pPlayer = m_Players.begin(); pPlayer != m_Players.end();) {
+        for (pPlayer = m_Players.begin(); pPlayer != m_Players.end(); ++pPlayer) {
             if (!(pPlayer->IsBusted())) {
                 pPlayer->Win();
             }
@@ -332,7 +332,7 @@ void Game::Play() {
         }
     }
     // очищає руки всіх гравців
-    for (pPlayer = m_Players.begin(); pPlayer != m_Players.end();) {
+    for (pPlayer = m_Players.begin(); pPlayer != m_Players.end(); ++pPlayer) {
         pPlayer->Clear();
     }
     m_House.Clear();
