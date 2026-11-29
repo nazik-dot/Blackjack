@@ -317,7 +317,7 @@ void Game::Play() {
     }
     else {
         // порівнює суми очок всіх гравців що залишились з усмою очок дилера
-        for (pPlayer = m_Players.begin(); pPlayer != m_Players.end();) {
+        for (pPlayer = m_Players.begin(); pPlayer != m_Players.end(); ++pPlayer) {
             if (!(pPlayer->IsBusted())) {
                 if (pPlayer->GetTotal() > m_House.GetTotal()) {
                     pPlayer->Win();
